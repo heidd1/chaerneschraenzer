@@ -233,7 +233,12 @@ footer {
 }
 
 /* Drucken */
+/* Seitenrand 0 blendet die Browser-Kopf-/Fusszeile (Titel, URL, Datum) aus;
+   der Abstand kommt stattdessen vom body-Padding. */
+@page { margin: 0; }
+
 @media print {
+  body { padding: 12mm 14mm; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   .tagnav,
   .pdf-button { display: none; }
   body { font-size: 11pt; }
