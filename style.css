@@ -14,7 +14,7 @@
   --muted: #6b6b6b;
   --line: #d8382f;
   --head: "KabarettD", "Arial Narrow", "Roboto Condensed", sans-serif;
-  --body: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --body: "KabarettD", "Arial Narrow", "Roboto Condensed", sans-serif;
 }
 
 * { box-sizing: border-box; }
