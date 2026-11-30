@@ -25,7 +25,7 @@ body {
   margin: 0;
   background: #fff;
   color: #000;
-  font: 400 16px/1.5 var(--body);
+  font: 400 15px/1.45 var(--body);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -36,7 +36,15 @@ body * {
 }
 
 /* Kopf: Vereinsname */
-.kopf { padding: 18px 20px 14px; max-width: 960px; margin: 0 auto; }
+.kopf {
+  padding: 14px 20px 12px;
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
 .marke {
   display: inline-flex;
   align-items: center;
@@ -44,15 +52,40 @@ body * {
   color: inherit;
   text-decoration: none;
 }
+.pdf-button {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 2px solid var(--rot);
+  border-radius: 4px;
+  background: var(--rot);
+  color: #fff;
+  cursor: pointer;
+  font: 400 .9rem/1.2 var(--head);
+}
+.pdf-button:hover,
+.pdf-button:focus-visible {
+  background: #fff;
+  color: var(--rot);
+  outline: none;
+}
+
+@media (max-width: 639px) {
+  .kopf { flex-wrap: wrap; }
+  .marke { flex: 1 1 220px; }
+  .logo { width: 60px; height: 60px; flex-basis: 60px; }
+  .verein { font-size: 1.05rem; }
+  .pdf-button { margin-left: auto; }
+}
 .logo {
-  width: 84px;
-  height: 84px;
-  flex: 0 0 84px;
+  width: 72px;
+  height: 72px;
+  flex: 0 0 72px;
   object-fit: contain;
 }
 .verein {
   margin: 0;
-  font: 300 1.7rem/1.15 var(--head);
+  font: 400 1.35rem/1.1 var(--head);
   color: var(--ink);
 }
 
@@ -67,25 +100,25 @@ body * {
 .tagnav a {
   padding: 6px 7px;
   color: #fff; text-decoration: none;
-  font: 400 1rem/1.2 var(--head);
+  font: 400 .92rem/1.2 var(--head);
   white-space: nowrap;
 }
 .tagnav a:hover, .tagnav a:focus-visible { text-decoration: underline; outline: none; }
 
 /* Inhalt */
-main { max-width: 960px; margin: 0 auto; padding: 18px 20px 8px; }
+main { max-width: 960px; margin: 0 auto; padding: 14px 20px 6px; }
 
 h1 {
-  margin: 0 0 18px;
-  font: 400 2.2rem/1.15 var(--head);
+  margin: 0 0 16px;
+  font: 400 2rem/1.1 var(--head);
   color: var(--ink);
 }
 
-.tag { margin-bottom: 34px; }
+.tag { margin-bottom: 28px; }
 
 .tag h2 {
-  margin: 0 0 4px;
-  font: 300 1.65rem/1.2 var(--head);
+  margin: 0 0 5px;
+  font: 400 1.45rem/1.15 var(--head);
   color: var(--ink);
 }
 
@@ -93,7 +126,7 @@ h1 {
 .transport {
   list-style: none; margin: 0 0 10px; padding: 0;
   display: flex; flex-wrap: wrap; gap: 2px 18px;
-  font-size: .9rem; color: var(--muted);
+  font-size: .82rem; color: var(--muted);
 }
 .chip-label { margin-right: 5px; }
 .chip-label::after { content: ":"; }
@@ -110,7 +143,7 @@ h1 {
   column-gap: 12px;
   align-items: baseline;
   margin: 0 0 -1px;              /* Rahmen teilen sich eine Linie */
-  padding: 9px 14px;
+  padding: 7px 12px;
   background: #fff;
   border: 1px solid var(--line);
   color: var(--ink);
@@ -118,21 +151,21 @@ h1 {
 
 .programm time {
   grid-area: zeit;
-  font: 400 1.05rem/1.4 var(--head);
+  font: 400 .92rem/1.35 var(--head);
   font-variant-numeric: tabular-nums;
   text-align: right;
   white-space: nowrap;
 }
-.programm time .danach { font: italic 400 .82rem var(--body); color: var(--muted); }
+.programm time .danach { font: 400 .72rem/1.35 var(--body); color: var(--muted); }
 .programm time .offen { color: var(--muted); }
 
-.was { grid-area: was; font-weight: 500; }
-.loc { grid-area: ort; font-size: .9rem; color: var(--muted); }
+.was { grid-area: was; font-weight: 400; font-size: .96rem; }
+.loc { grid-area: ort; font-size: .84rem; line-height: 1.35; color: var(--muted); }
 .loc .ort { font-weight: 500; }
 
 /* Auftritte: rote Karte mit weisser Schrift */
 .programm li.show { background: var(--rot); color: #fff; }
-.programm li.show .was { font: 500 1.15rem/1.3 var(--head); letter-spacing: .01em; }
+.programm li.show .was { font: 400 1rem/1.3 var(--head); letter-spacing: 0; }
 .programm li.show .loc,
 .programm li.show time .danach { color: rgba(255, 255, 255, .9); }
 .programm li.show time .offen { color: rgba(255, 255, 255, .85); }
@@ -140,24 +173,29 @@ h1 {
 footer {
   max-width: 960px; margin: 0 auto;
   padding: 8px 20px 32px;
-  color: var(--muted); font-size: .85rem;
+  color: var(--muted); font-size: .78rem;
 }
 
 /* Breite Bildschirme: Zeit | Was | Wo in einer Zeile */
 @media (min-width: 640px) {
   .kopf { display: flex; align-items: center; }
-  .logo { width: 112px; height: 112px; flex-basis: 112px; }
-  .verein { font-size: 2.3rem; }
-  h1 { font-size: 2.75rem; }
-  .tag h2 { font-size: 1.65rem; }
-  .tagnav a { font-size: 1.05rem; padding: 6px 14px; }
+  .logo { width: 88px; height: 88px; flex-basis: 88px; }
+  .verein { font-size: 1.65rem; }
+  h1 { font-size: 2.35rem; }
+  .tag h2 { font-size: 1.55rem; }
+  .tagnav a { font-size: 1rem; padding: 6px 14px; }
+  .transport { font-size: .88rem; }
+  .programm li { padding: 8px 14px; }
+  .programm time { font-size: 1rem; }
+  .programm time .danach { font-size: .78rem; }
+  .was { font-size: 1rem; }
   .programm li {
     grid-template-columns: 6rem 1fr 11rem 9rem;
     grid-template-areas: "zeit was wo ort";
   }
   .loc {
     display: contents;
-    font-size: .95rem;
+    font-size: .88rem;
   }
   .loc .wo {
     grid-area: wo;
@@ -169,7 +207,8 @@ footer {
 
 /* Drucken */
 @media print {
-  .tagnav { display: none; }
+  .tagnav,
+  .pdf-button { display: none; }
   body { font-size: 11pt; }
   .tag { break-inside: avoid; margin-bottom: 14px; }
   .programm li { padding: 4px 12px; }
