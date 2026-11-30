@@ -37,7 +37,8 @@ body * {
 
 /* Kopf: Vereinsname */
 .kopf {
-  padding: 14px 20px 12px;
+  position: relative;
+  padding: 12px 20px 10px;
   max-width: 960px;
   margin: 0 auto;
   display: flex;
@@ -53,21 +54,40 @@ body * {
   text-decoration: none;
 }
 .pdf-button {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   flex: 0 0 auto;
-  min-height: 40px;
-  padding: 8px 14px;
-  border: 2px solid var(--rot);
-  border-radius: 4px;
-  background: var(--rot);
-  color: #fff;
+  min-height: 34px;
+  margin-top: 4px;
+  padding: 7px 10px;
+  border: 1px solid rgba(216, 56, 47, .5);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--rot);
+  box-shadow: 0 2px 8px rgba(51, 51, 51, .08);
   cursor: pointer;
-  font: 400 .9rem/1.2 var(--head);
+  font: 400 .78rem/1.2 var(--head);
+  transition: background-color .15s ease, color .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+.pdf-button svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .pdf-button:hover,
 .pdf-button:focus-visible {
-  background: #fff;
-  color: var(--rot);
-  outline: none;
+  background: var(--rot);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(216, 56, 47, .22);
+  transform: translateY(-1px);
+  outline: 2px solid rgba(216, 56, 47, .18);
+  outline-offset: 2px;
 }
 
 @media (max-width: 639px) {
@@ -75,7 +95,12 @@ body * {
   .marke { flex: 1 1 220px; }
   .logo { width: 60px; height: 60px; flex-basis: 60px; }
   .verein { font-size: 1.05rem; }
-  .pdf-button { margin-left: auto; }
+  .pdf-button {
+    position: absolute;
+    right: 20px;
+    top: 10px;
+  }
+  .pdf-button span { display: none; }
 }
 .logo {
   width: 72px;
