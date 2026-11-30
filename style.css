@@ -243,6 +243,9 @@ footer {
   .pdf-button { display: none; }
   body { font-size: 11pt; }
   .tag { break-inside: avoid; margin-bottom: 14px; }
+  /* Kein Abstand nach dem letzten Tag, sonst entsteht eine leere Schlussseite */
+  main { padding-bottom: 0; }
+  .tag:last-child { margin-bottom: 0; }
   .programm li { padding: 4px 12px; }
   .programm li.show {
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
