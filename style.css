@@ -1,11 +1,19 @@
 /* Fasnachtsprogramm 2027 – Guggemusig Chärneschränzer Winznau
    Stil angelehnt an www.chaerneschraenzer.ch */
+@font-face {
+  font-family: "KabarettD";
+  src: url("assets/KabarettD-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   --rot: #d8382f;
   --ink: #333333;
   --muted: #6b6b6b;
   --line: #d8382f;
-  --head: "Oswald", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --head: "KabarettD", "Arial Narrow", "Roboto Condensed", sans-serif;
   --body: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 }
 
@@ -23,6 +31,19 @@ body {
 
 /* Kopf: Vereinsname */
 .kopf { padding: 18px 20px 14px; max-width: 960px; margin: 0 auto; }
+.marke {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: inherit;
+  text-decoration: none;
+}
+.logo {
+  width: 84px;
+  height: 84px;
+  flex: 0 0 84px;
+  object-fit: contain;
+}
 .verein {
   margin: 0;
   font: 300 1.7rem/1.15 var(--head);
@@ -119,6 +140,8 @@ footer {
 
 /* Breite Bildschirme: Zeit | Was | Wo in einer Zeile */
 @media (min-width: 640px) {
+  .kopf { display: flex; align-items: center; }
+  .logo { width: 112px; height: 112px; flex-basis: 112px; }
   .verein { font-size: 2.3rem; }
   h1 { font-size: 2.75rem; }
   .tag h2 { font-size: 1.65rem; }
