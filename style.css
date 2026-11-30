@@ -1,0 +1,142 @@
+/* Fasnachtsprogramm 2027 – Guggemusig Chärneschränzer Winznau
+   Stil angelehnt an www.chaerneschraenzer.ch */
+:root {
+  --rot: #d8382f;
+  --ink: #333333;
+  --muted: #6b6b6b;
+  --line: #d8382f;
+  --head: "Oswald", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --body: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #000;
+  font: 16px/1.5 var(--body);
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Kopf: Vereinsname */
+.kopf { padding: 18px 20px 14px; max-width: 960px; margin: 0 auto; }
+.verein {
+  margin: 0;
+  font: 300 1.7rem/1.15 var(--head);
+  color: var(--ink);
+}
+
+/* Rote Navigationsleiste */
+.tagnav {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 0;
+  padding: 6px 4px;
+  background: var(--rot);
+}
+.tagnav a {
+  padding: 6px 7px;
+  color: #fff; text-decoration: none;
+  font: 400 1rem/1.2 var(--head);
+  white-space: nowrap;
+}
+.tagnav a:hover, .tagnav a:focus-visible { text-decoration: underline; outline: none; }
+
+/* Inhalt */
+main { max-width: 960px; margin: 0 auto; padding: 18px 20px 8px; }
+
+h1 {
+  margin: 0 0 18px;
+  font: 400 2.2rem/1.15 var(--head);
+  color: var(--ink);
+}
+
+.tag { margin-bottom: 34px; }
+
+.tag h2 {
+  margin: 0 0 4px;
+  font: 300 1.65rem/1.2 var(--head);
+  color: var(--ink);
+}
+
+/* Transport */
+.transport {
+  list-style: none; margin: 0 0 10px; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 2px 18px;
+  font-size: .9rem; color: var(--muted);
+}
+.chip-label { margin-right: 5px; }
+.chip-label::after { content: ":"; }
+.transport li { color: var(--ink); }
+.transport .chip-label { color: var(--muted); }
+
+/* Programmpunkte: wie die Event-Karten der Vereinsseite */
+.programm { list-style: none; margin: 0; padding: 0; }
+
+.programm li {
+  display: grid;
+  grid-template-columns: 4.6rem 1fr;
+  grid-template-areas: "zeit was" "zeit ort";
+  column-gap: 12px;
+  align-items: baseline;
+  margin: 0 0 -1px;              /* Rahmen teilen sich eine Linie */
+  padding: 9px 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.programm time {
+  grid-area: zeit;
+  font: 400 1.05rem/1.4 var(--head);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+.programm time .danach { font: italic 400 .82rem var(--body); color: var(--muted); }
+.programm time .offen { color: var(--muted); }
+
+.was { grid-area: was; font-weight: 500; }
+.loc { grid-area: ort; font-size: .9rem; color: var(--muted); }
+.loc .wo + .ort::before { content: "· "; }
+.loc .ort { font-weight: 500; }
+
+/* Auftritte: rote Karte mit weisser Schrift */
+.programm li.show { background: var(--rot); color: #fff; }
+.programm li.show .was { font: 500 1.15rem/1.3 var(--head); letter-spacing: .01em; }
+.programm li.show .loc,
+.programm li.show time .danach { color: rgba(255, 255, 255, .9); }
+.programm li.show time .offen { color: rgba(255, 255, 255, .85); }
+
+footer {
+  max-width: 960px; margin: 0 auto;
+  padding: 8px 20px 32px;
+  color: var(--muted); font-size: .85rem;
+}
+
+/* Breite Bildschirme: Zeit | Was | Wo in einer Zeile */
+@media (min-width: 640px) {
+  .verein { font-size: 2.3rem; }
+  h1 { font-size: 2.75rem; }
+  .tag h2 { font-size: 1.65rem; }
+  .tagnav a { font-size: 1.05rem; padding: 6px 14px; }
+  .programm li {
+    grid-template-columns: 6rem 1fr 16rem;
+    grid-template-areas: "zeit was ort";
+  }
+  .loc { font-size: .95rem; }
+}
+
+/* Drucken */
+@media print {
+  .tagnav { display: none; }
+  body { font-size: 11pt; }
+  .tag { break-inside: avoid; margin-bottom: 14px; }
+  .programm li { padding: 4px 12px; }
+  .programm li.show {
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+}
