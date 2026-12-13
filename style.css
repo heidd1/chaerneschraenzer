@@ -192,6 +192,7 @@ h1 {
 .programm li:has(.offen) .loc span { font-style: italic; }
 
 .was { grid-area: was; }
+.notiz { display: block; }
 .loc { grid-area: ort; }
 
 /* Auftritte: rote Karte */
