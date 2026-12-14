@@ -202,7 +202,7 @@ h1 {
   text-underline-offset: 3px;
 }
 .fahrplan::after { content: " ↗"; }
-.fahrplan:hover, .fahrplan:focus-visible { color: var(--rot); outline: none; }
+.fahrplan:hover, .fahrplan:focus-visible { text-decoration-thickness: 2px; outline: none; }
 .loc { grid-area: ort; }
 
 /* Auftritte: rote Karte */
