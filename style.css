@@ -71,6 +71,7 @@ body * {
   letter-spacing: .02em;
   -webkit-appearance: none;
   appearance: none;
+  text-decoration: none;
   transition: background-color .15s ease, transform .15s ease, box-shadow .15s ease;
 }
 .pdf-button svg {
@@ -245,7 +246,7 @@ footer {
 /* Drucken */
 /* Seitenrand 0 blendet die Browser-Kopf-/Fusszeile (Titel, URL, Datum) aus;
    der Abstand kommt stattdessen vom body-Padding. */
-@page { margin: 0; }
+@page { size: A4; margin: 0; }
 
 @media print {
   body { padding: 12mm 14mm; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
