@@ -193,6 +193,15 @@ h1 {
 
 .was { grid-area: was; }
 .notiz { display: block; }
+/* Fahrplan-Links (SBB) */
+.fahrplan {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.fahrplan::after { content: " ↗"; }
+.fahrplan:hover, .fahrplan:focus-visible { color: var(--rot); outline: none; }
 .loc { grid-area: ort; }
 
 /* Auftritte: rote Karte */
